@@ -4,6 +4,7 @@ from pydantic import BaseModel, Field
 
 class SummaryRequest(BaseModel):
     url: str
+    lang: str
 
 class SummaryResponce(BaseModel):
     video_id: str
