@@ -1,0 +1,11 @@
+from typing import List
+
+from pydantic import BaseModel, Field
+
+class SummaryRequest(BaseModel):
+    url: str
+
+class SummaryResponce(BaseModel):
+    video_id: str
+    summary: str = Field(..., description='A brief summary of the entire video')
+    key_points: List[str] = Field(..., description='Key points from the video')
