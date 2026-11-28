@@ -5,7 +5,9 @@ description = ""
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "fastapi>=0.165.0",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.3",
+    "uvicorn>=0.54.0",
     "youtube-transcript-api>=1.2.5",
 ]
