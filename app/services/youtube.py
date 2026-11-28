@@ -1,6 +1,16 @@
 from urllib.parse import parse_qs, urlparse
 
 from youtube_transcript_api import YouTubeTranscriptApi
+from youtube_transcript_api._errors import YouTubeTranscriptApiException
+
+class SubtitleServiceError(Exception):
+  """A fundamental error in the subtitle service."""
+
+class InvalidYoutubeUrlError(SubtitleServiceError, ValueError):
+  """Invalid link or failed to extract video ID."""
+
+class SubtitlesUnavailableError(SubtitleServiceError):
+  """Subtitles are unavailable or empty."""
 
 class YoutubeTranscribeService:
     def __init__(self):
@@ -9,7 +19,10 @@ class YoutubeTranscribeService:
     def get_subtitles(self, url: str, lang: str) -> str:
         video_id = self._fetch_video_id(url)
 
-        raw_transcript = self.transcript.fetch(video_id, [lang])
+        try:
+            raw_transcript = self.transcript.fetch(video_id, [lang])
+        except YoutubeTranscribeService:
+           raise SubtitlesUnavailableError(f'Could not fetch subtitles for video "{video_id}" and lang "{lang}"')
 
         parts: list[str] = []
 
@@ -21,7 +34,12 @@ class YoutubeTranscribeService:
             if cleaned:
                 parts.append(cleaned)
         
-        return ' '.join(parts)
+        result = ' '.join(parts)
+
+        if not result.strip():
+           raise SubtitlesUnavailableError(f'Subtitles are empty for video "{video_id}" and lang "{lang}"')
+
+        return result
 
     def _fetch_video_id(self, url: str) -> str:
         parsed = urlparse(url)
@@ -29,5 +47,5 @@ class YoutubeTranscribeService:
         values = parse_qs(parsed.query).get('v')
 
         if not values:
-            raise ValueError(f'The link is missing a parameter "v": {url}')
+            raise InvalidYoutubeUrlError(f'The link is missing a parameter "v": {url}')
         return values[0]
