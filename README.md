@@ -82,12 +82,14 @@ Once running, the API is available at http://127.0.0.1:8000 and Swagger UI docs 
 Fetches and returns cleaned subtitle text for a given YouTube video.
 
 | Parametr | Type | Required | Description |
+| --- | --- | --- | --- |
 | url | string | yes | YouTube video URL |
 | lang_subtitles | string | yes | Subtitle language code |
 
 **GET /v1/analyz**:
 Extracts video subtitles and generates a structured summary with key takeaways.
 | Parametr | Type | Required | Description |
+| --- | --- | --- | --- |
 | url | string | yes | YouTube video URL |
 | lang_subtitles | string | yes | Subtitle language code |
 | lang_response | string | yes | Target language for the generated response |
